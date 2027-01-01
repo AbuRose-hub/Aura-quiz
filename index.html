@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أورا | Aura — المنصة العلمية الملكية لمنهج الخامس العلمي في العراق</title>
+
+  <!-- Typography: Readex Pro + IBM Plex Sans Arabic + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Readex Pro"', '"IBM Plex Sans Arabic"', 'sans-serif'],
+            sans: ['"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            aura: {
+              obsidian: '#07080B',
+              ivory: '#F6F2EA',
+              gold: '#E5A93C',
+              goldSoft: 'rgba(229, 169, 60, 0.14)',
+              sapphire: '#4F8CFF',
+              emerald: '#10B981',
+              crimson: '#EF4444',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-main: #F6F2EA;
+      --text-main: #141413;
+      --text-muted: #57534E;
+      --surface: rgba(255, 255, 255, 0.84);
+      --surface-border: rgba(20, 20, 19, 0.09);
+      --spotlight: rgba(229, 169, 60, 0.16);
+      --grain-opacity: 0.025;
+    }
+    html.dark {
+      --bg-main: #07080B;
+      --text-main: #F5F7FA;
+      --text-muted: #9CA3AF;
+      --surface: rgba(255, 255, 255, 0.032);
+      --surface-border: rgba(255, 255, 255, 0.085);
+      --spotlight: rgba(229, 169, 60, 0.18);
+      --grain-opacity: 0.045;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Subtle Museum Film Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: var(--grain-opacity);
+      background-image: radial-gradient(rgba(255,255,255,0.55) 0.55px, transparent 0.55px);
+      background-size: 3px 3px;
+    }
+
+    /* Neural Constellation Canvas */
+    #neural-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Multi-Layer Volumetric Aura Blooms */
+    .volumetric-aura {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .bloom {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(110px);
+      opacity: 0.24;
+      animation: bloomDrift 20s ease-in-out infinite alternate;
+    }
+    .bloom-gold {
+      width: 540px; height: 540px;
+      top: -160px; right: -120px;
+      background: radial-gradient(circle, #E5A93C 0%, transparent 72%);
+    }
+    .bloom-sapphire {
+      width: 600px; height: 600px;
+      bottom: -190px; left: -140px;
+      background: radial-gradient(circle, #4F8CFF 0%, transparent 72%);
+      animation-delay: -7s;
+    }
+    .bloom-emerald {
+      width: 400px; height: 400px;
+      top: 38%; left: 32%;
+      background: radial-gradient(circle, #10B981 0%, transparent 74%);
+      opacity: 0.13;
+      animation-delay: -13s;
+    }
+    html:not(.dark) .bloom { opacity: 0.14; }
+    @keyframes bloomDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-34px, 28px) scale(1.1); }
+    }
+
+    /* 3D Tilt + Cursor Spotlight Cards */
+    .royal-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      transform-style: preserve-3d;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease,
+                  background-color 0.25s ease;
+    }
+    .royal-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        380px circle at var(--mx, 50%) var(--my, 50%),
+        var(--spotlight),
+        transparent 68%
+      );
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    .royal-card:hover::before { opacity: 1; }
+    .royal-card-hover:hover {
+      border-color: rgba(229, 169, 60, 0.45);
+      box-shadow: 0 24px 54px -22px rgba(0, 0, 0, 0.65);
+    }
+
+    /* HUD Glass Bar */
+    .hud-glass {
+      background: rgba(246, 242, 234, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(20, 20, 19, 0.08);
+    }
+    html.dark .hud-glass {
+      background: rgba(7, 8, 11, 0.76);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @keyframes kineticIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .kinetic-enter { animation: kineticIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes streakPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(229, 169, 60, 0.25); }
+      50% { box-shadow: 0 0 24px 3px rgba(229, 169, 60, 0.48); }
+    }
+    .streak-glow { animation: streakPulse 1.7s infinite; }
+
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      80% { transform: translateX(-3px); }
+    }
+    .anim-wrong { animation: wrongShake 0.36s ease; }
+
+    @keyframes rightPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+    .anim-right { animation: rightPop 0.36s ease; }
+
+    .ring-anim { transition: stroke-dashoffset 0.9s linear, stroke 0.3s ease; }
+    .score-ring-anim { transition: stroke-dashoffset 1.3s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #royal-certificate, #royal-certificate * { visibility: visible !important; }
+      #royal-certificate {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        background: #FFFFFF !important;
+        color: #141413 !important;
+        border: 10px double #C68A1E !important;
+        box-shadow: none !important;
+        padding: 36px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+      }
+      .no-print { display: none !important; }
+    }
+
+    /* Accessibility, light-theme contrast, motion and print */
+    :focus-visible { outline: 3px solid #4F8CFF !important; outline-offset: 3px; }
+    [dir=rtl] [class*="tracking-"] { letter-spacing: 0 !important; }
+    html:not(.dark) .text-aura-gold { color: #854d0e !important; }
+    html:not(.dark) .text-aura-emerald { color: #046c4e !important; }
+    html:not(.dark) .text-aura-sapphire { color: #1d4ed8 !important; }
+    html:not(.dark) .text-aura-crimson { color: #b91c1c !important; }
+    html:not(.dark) .text-purple-400 { color: #7e22ce !important; }
+    html:not(.dark) .text-stone-400, html:not(.dark) .text-stone-500 { color: #57534e !important; }
+    html:not(.dark) .opt-l[class*="0D1017"] { background: #fff !important; border-color: #a8a29e !important; }
+    html:not(.dark) [class*="border-white/"] { border-color: rgba(20,20,19,.18); }
+    html:not(.dark) .bg-white\/10 { background: rgba(20,20,19,.1); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      body, html { background: #fff !important; min-height: 0 !important; }
+      header, footer, canvas, #toast, #view-results > :not(#royal-certificate):not(:has(#royal-certificate)) { display: none !important; }
+      #royal-certificate, #royal-certificate * { color: #141413 !important; box-shadow: none !important; }
+      #royal-certificate { break-inside: avoid; }
+    }
+  </style>
+<script>try { if (localStorage.getItem('aura_theme') === 'light') document.documentElement.classList.remove('dark'); } catch {}</script>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col relative">
+
+  <!-- Volumetric Aura, Neural Canvas, Grain & Confetti -->
+  <div class="volumetric-aura" aria-hidden="true">
+    <div class="bloom bloom-gold"></div>
+    <div class="bloom bloom-sapphire"></div>
+    <div class="bloom bloom-emerald"></div>
+  </div>
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast -->
+  <div id="toast" role="status" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-2xl bg-[#0D1017] text-white border border-aura-gold/45 text-sm font-medium shadow-2xl flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-aura-gold"></span>
+      <span id="toast-msg">تم النسخ</span>
+    </div>
+  </div>
+
+  <!-- Glassmorphic HUD Header -->
+  <header class="sticky top-0 z-30 w-full hud-glass no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-[76px] py-2 flex flex-wrap items-center justify-between gap-3">
+      <!-- Aura Royal Emblem -->
+      <button onclick="goHome()" class="flex items-center gap-3 group focus:outline-none">
+        <span class="relative w-11 h-11 flex items-center justify-center">
+          <svg class="w-11 h-11 transition-transform duration-700 group-hover:rotate-90" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="21" stroke="#E5A93C" stroke-width="1.3" stroke-opacity="0.4" />
+            <circle cx="24" cy="24" r="14.5" stroke="#4F8CFF" stroke-width="1.6" stroke-dasharray="6 3" />
+            <path d="M24 10L27.4 20.6L38 24L27.4 27.4L24 38L20.6 27.4L10 24L20.6 20.6L24 10Z" fill="#E5A93C" />
+          </svg>
+        </span>
+        <div class="flex flex-col items-start leading-none">
+          <div class="flex items-baseline gap-2">
+            <span class="font-display font-bold text-xl tracking-tight">أورا</span>
+            <span class="font-mono text-[10px] font-semibold tracking-[0.22em] text-aura-gold">AURA</span>
+          </div>
+          <span class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">المنصة العلمية الملكية • الخامس العلمي العراق</span>
+        </div>
+      </button>
+
+      <!-- Live Rank & XP HUD Pill -->
+      <div class="hidden md:flex items-center gap-3 px-3.5 py-1.5 rounded-2xl border border-aura-gold/25 bg-black/[0.03] dark:bg-white/[0.03]">
+        <div class="text-right leading-tight">
+          <div id="hud-rank" class="font-display font-bold text-xs text-aura-gold">باحث مبتدئ</div>
+          <div class="font-mono text-[10px] text-stone-400"><span id="hud-xp">0</span> XP</div>
+        </div>
+        <div class="w-24 h-2 rounded-full bg-white/10 overflow-hidden">
+          <div id="hud-xp-bar" class="h-full bg-gradient-to-l from-aura-gold to-aura-sapphire transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- HUD Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="openBriefModal()" class="h-9 px-3 rounded-xl border border-aura-sapphire/35 bg-blue-500/10 hover:bg-blue-500/20 text-aura-sapphire text-xs font-semibold flex items-center gap-1.5 transition-all">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span class="hidden sm:inline">ملف الوزارة</span>
+        </button>
+
+        <button onclick="openHistoryModal()" class="h-9 px-3 rounded-xl border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] hover:border-aura-gold/50 text-xs font-medium flex items-center gap-1.5 transition-all">
+          <svg class="w-4 h-4 text-aura-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0010 0V4H7v8zm10-6h3a2 2 0 012 2v1a4 4 0 01-4 4h-1M7 6H4a2 2 0 00-2 2v1a4 4 0 004 4h1" />
+          </svg>
+          <span class="hidden sm:inline">السجل</span>
+        </button>
+
+        <button id="btn-ambient" onclick="toggleAmbient()" title="طبقة صوتية محيطية" class="h-9 px-2.5 rounded-xl border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] hover:border-aura-gold/50 text-xs font-medium flex items-center gap-1 transition-all">
+          <span id="ambient-dot" class="w-2 h-2 rounded-full bg-stone-500"></span>
+          <span class="hidden lg:inline">Ambient</span>
+        </button>
+
+        <button id="btn-sound" onclick="toggleSound()" title="كتم/تشغيل المؤثرات" class="h-9 w-9 rounded-xl border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] hover:border-aura-gold/50 flex items-center justify-center transition-all">
+          <svg id="icon-sfx-on" class="w-4 h-4 text-aura-emerald" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+          </svg>
+          <svg id="icon-sfx-off" class="w-4 h-4 hidden text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+          </svg>
+        </button>
+
+        <button onclick="toggleTheme()" title="تبديل الوضع الداكن / العاجي" class="h-9 w-9 rounded-xl border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] hover:border-aura-gold/50 flex items-center justify-center transition-all">
+          <svg class="w-4 h-4 hidden dark:block text-aura-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+            <circle cx="12" cy="12" r="4.5" />
+            <path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden text-stone-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="kinetic-enter space-y-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-aura-gold/35 bg-aura-goldSoft text-aura-gold text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-aura-gold animate-pulse"></span>
+            48 سؤالاً منهجياً • بدون خادم • جاهز للعرض الوزاري
+          </div>
+
+          <h1 class="font-display font-bold text-3xl sm:text-5xl leading-[1.18] tracking-tight">
+            منصة <span class="text-transparent bg-clip-text bg-gradient-to-l from-aura-gold via-amber-300 to-aura-sapphire">أورا الملكية</span> للخامس العلمي
+          </h1>
+
+          <p class="text-base sm:text-lg text-stone-600 dark:text-stone-400 leading-relaxed max-w-xl">
+            بيئة تقييم تفاعلية بمستوى متحفي لمنهج الصف الخامس العلمي في العراق (الفيزياء، الكيمياء، الأحياء، الرياضيات)، مزوّدة بنظام XP ومضاعف سلسلة، تحليل نقاط الضعف، وشهادة ملكية برمز تحقق رقمي.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="startSimulation()" class="px-7 py-3.5 rounded-2xl bg-gradient-to-l from-aura-gold to-amber-600 hover:brightness-110 text-[#07080B] font-display font-bold text-sm sm:text-base shadow-xl shadow-aura-gold/25 transition-all hover:-translate-y-0.5 flex items-center gap-2.5">
+              <span>ابدأ المحاكاة الوزارية الشاملة</span>
+              <svg class="w-4 h-4 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+            <button onclick="openBriefModal()" class="px-5 py-3.5 rounded-2xl border border-black/10 dark:border-white/15 bg-black/[0.02] dark:bg-white/[0.04] hover:border-aura-sapphire/60 font-medium text-sm transition-colors">
+              عرض ملف الوزارة / README
+            </button>
+          </div>
+        </div>
+
+        <!-- Telemetry Card -->
+        <div class="lg:col-span-5">
+          <div class="royal-card tilt-card rounded-3xl p-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-semibold text-sm">مؤشرات التقدّم والرتبة</span>
+              <span id="card-rank-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-aura-goldSoft text-aura-gold border border-aura-gold/30">باحث مبتدئ</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div class="rounded-2xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/5 dark:border-white/10 p-3.5 text-center">
+                <div id="stat-best" class="font-mono font-bold text-2xl text-aura-gold">—</div>
+                <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">أفضل نتيجة</div>
+              </div>
+              <div class="rounded-2xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/5 dark:border-white/10 p-3.5 text-center">
+                <div id="stat-xp" class="font-mono font-bold text-2xl text-aura-sapphire">0</div>
+                <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">مجموع XP</div>
+              </div>
+              <div class="rounded-2xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/5 dark:border-white/10 p-3.5 text-center">
+                <div id="stat-streak" class="font-mono font-bold text-2xl text-aura-emerald">0</div>
+                <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">أطول سلسلة</div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-xs">
+              <span class="text-stone-500 dark:text-stone-400">الجولات المنجزة: <strong id="stat-rounds" class="font-mono text-current">0</strong></span>
+              <span id="stat-last" class="font-medium text-aura-gold">لم تبدأ بعد</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pre-Quiz Configuration Bar -->
+      <div class="royal-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display font-bold text-lg sm:text-xl">إعدادات الجلسة الاختبارية</h2>
+            <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400">خصّص عدد الأسئلة، مستوى الصعوبة، والمؤقّت الزمني قبل دخول الاختبار</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Count: 5 / 10 / 15 / 20 -->
+            <div class="inline-flex items-center p-1 rounded-xl border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04]">
+              <span class="px-2 text-[11px] text-stone-400">العدد:</span>
+              <button onclick="setCount(5)" data-count="5" class="count-pill px-2.5 py-1 rounded-lg font-mono text-xs font-semibold">5</button>
+              <button onclick="setCount(10)" data-count="10" class="count-pill px-2.5 py-1 rounded-lg font-mono text-xs font-semibold">10</button>
+              <button onclick="setCount(15)" data-count="15" class="count-pill px-2.5 py-1 rounded-lg font-mono text-xs font-semibold">15</button>
+              <button onclick="setCount(20)" data-count="20" class="count-pill px-2.5 py-1 rounded-lg font-mono text-xs font-semibold">20</button>
+            </div>
+
+            <!-- Difficulty -->
+            <div class="inline-flex items-center p-1 rounded-xl border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04]">
+              <button onclick="setDiff('all')" data-diff="all" class="diff-pill px-2.5 py-1 rounded-lg text-xs font-semibold">الكل</button>
+              <button onclick="setDiff('core')" data-diff="core" class="diff-pill px-2.5 py-1 rounded-lg text-xs font-semibold">أساسي</button>
+              <button onclick="setDiff('advanced')" data-diff="advanced" class="diff-pill px-2.5 py-1 rounded-lg text-xs font-semibold">وزاري متقدم</button>
+            </div>
+
+            <!-- Timer Toggle -->
+            <button id="cfg-timer-btn" onclick="toggleTimerCfg()" class="h-[34px] px-3.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all">
+              <span id="cfg-timer-label">المؤقّت: 25 ث</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Core Subjects Grid -->
+      <div id="subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ ==================== -->
+    <section id="view-quiz" class="hidden kinetic-enter max-w-3xl mx-auto space-y-6">
+      <div class="flex items-center justify-between gap-3">
+        <button onclick="goHome()" class="px-3.5 py-2 rounded-xl border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] hover:border-aura-gold/40 text-xs sm:text-sm font-medium flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+          <span>خروج</span>
+        </button>
+
+        <div class="flex items-center gap-2.5">
+          <!-- Live Multiplier & Streak -->
+          <div id="streak-pill" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-aura-goldSoft border border-aura-gold/45 text-aura-gold text-xs font-bold">
+            <span class="font-mono" id="mult-text">1.0x</span>
+            <span>•</span>
+            <span class="font-mono" id="streak-count">0</span>
+            <span>متتالية</span>
+          </div>
+
+          <!-- Circular Countdown SVG -->
+          <div id="timer-wrap" class="relative w-12 h-12 flex items-center justify-center">
+            <svg class="w-12 h-12 -rotate-90" viewBox="0 0 44 44">
+              <circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-width="3" class="text-black/10 dark:text-white/10" />
+              <circle id="timer-arc" cx="22" cy="22" r="18" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round"
+                      stroke-dasharray="113.097" stroke-dashoffset="0" class="ring-anim" />
+            </svg>
+            <span id="timer-num" class="absolute font-mono font-bold text-xs">25</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Header -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs font-medium">
+          <div class="flex items-center gap-2">
+            <span id="q-subject-tag" class="px-2.5 py-0.5 rounded-full border border-aura-gold/35 bg-aura-goldSoft text-aura-gold font-semibold">الفيزياء</span>
+            <span id="q-diff-tag" class="px-2 py-0.5 rounded-full border border-white/10 text-stone-400 text-[11px]">أساسي</span>
+          </div>
+          <span class="font-mono font-semibold">سؤال <span id="q-idx">1</span> / <span id="q-total">10</span></span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+          <div id="q-progress" class="h-full bg-gradient-to-l from-aura-gold via-amber-400 to-aura-sapphire rounded-full transition-all duration-500 shadow-[0_0_14px_rgba(229,169,60,0.65)]" style="width:10%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="royal-card rounded-3xl p-6 sm:p-9 space-y-7">
+        <h2 id="q-text" class="font-display font-bold text-xl sm:text-2xl leading-[1.6]">...</h2>
+        <div id="q-options" class="grid grid-cols-1 gap-3"></div>
+
+        <div id="q-explain" class="hidden rounded-2xl p-4 sm:p-5 border text-sm leading-relaxed space-y-1.5">
+          <div id="q-explain-title" class="font-display font-bold text-sm flex items-center justify-between"></div>
+          <p id="q-explain-body" class="text-stone-600 dark:text-stone-300"></p>
+        </div>
+
+        <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-black/10 dark:border-white/10">
+          <span class="text-[11px] text-stone-500 dark:text-stone-400 hidden sm:inline font-mono">
+            [1-4] اختيار • [Enter] التالي • [Esc] خروج
+          </span>
+          <button id="btn-next" onclick="nextQuestion()" disabled class="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-l from-aura-gold to-amber-600 text-[#07080B] disabled:opacity-35 disabled:cursor-not-allowed font-display font-bold text-sm transition-all hover:brightness-110">
+            <span id="btn-next-label">السؤال التالي</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RESULTS & ROYAL CERTIFICATE ==================== -->
+    <section id="view-results" class="hidden kinetic-enter max-w-4xl mx-auto space-y-6">
+      <div class="royal-card rounded-3xl p-7 sm:p-10 text-center space-y-6 no-print">
+        <div id="res-badge" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold border">تقييم أورا</div>
+
+        <div class="relative w-44 h-44 mx-auto flex items-center justify-center">
+          <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="8" class="text-black/10 dark:text-white/10" />
+            <circle id="res-arc" cx="60" cy="60" r="50" fill="none" stroke="#E5A93C" stroke-width="8" stroke-linecap="round"
+                    stroke-dasharray="314.159" stroke-dashoffset="314.159" class="score-ring-anim" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="res-pct" class="font-mono font-bold text-4xl sm:text-5xl">0%</span>
+            <span id="res-frac" class="font-mono text-xs text-stone-400 mt-1">0 / 10</span>
+          </div>
+        </div>
+
+        <div class="space-y-1.5 max-w-lg mx-auto">
+          <h2 id="res-headline" class="font-display font-bold text-2xl">...</h2>
+          <p id="res-summary" class="text-sm text-stone-500 dark:text-stone-400"></p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto">
+          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+            <div class="text-[11px] text-stone-400">XP المكتسبة</div>
+            <div id="res-xp" class="font-mono font-bold text-lg text-aura-sapphire">+0</div>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+            <div class="text-[11px] text-stone-400">الزمن</div>
+            <div id="res-time" class="font-mono font-bold text-lg">0:00</div>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+            <div class="text-[11px] text-stone-400">أفضل سلسلة</div>
+            <div id="res-streak" class="font-mono font-bold text-lg text-aura-gold">0</div>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+            <div class="text-[11px] text-stone-400">الدقّة</div>
+            <div id="res-acc" class="font-mono font-bold text-lg text-aura-emerald">0%</div>
+          </div>
+        </div>
+
+        <!-- Weak Topic Breakdown -->
+        <div id="weak-breakdown" class="text-right rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5 space-y-3">
+          <div class="font-display font-bold text-sm text-aura-gold">تحليل الأداء حسب المادة (نقاط القوة والضعف)</div>
+          <div id="breakdown-bars" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button onclick="retrySession()" class="px-6 py-3 rounded-xl bg-gradient-to-l from-aura-gold to-amber-600 text-[#07080B] font-display font-bold text-sm hover:brightness-110">إعادة الاختبار</button>
+          <button onclick="copySummary()" class="px-5 py-3 rounded-xl border border-white/15 bg-white/[0.04] hover:border-aura-gold/50 font-display font-semibold text-sm">نسخ التقرير</button>
+          <button onclick="goHome()" class="px-4 py-3 rounded-xl text-sm text-stone-400 hover:text-aura-gold">الرئيسية</button>
+        </div>
+      </div>
+
+      <!-- Royal Printable Certificate with QR-style Verification Code -->
+      <div id="royal-certificate" class="royal-card rounded-3xl border-2 border-aura-gold/50 p-7 sm:p-10 text-center space-y-5">
+        <div class="flex items-center justify-center gap-2 text-aura-gold text-xs font-bold tracking-widest uppercase">
+          <span>شهادة تميّز علمي رقمية • منصة أورا الملكية</span>
+        </div>
+
+        <h3 class="font-display font-bold text-2xl sm:text-3xl">تشهد منصة أورا بأن الطالب/ة</h3>
+
+        <div class="max-w-sm mx-auto">
+          <input id="cert-name" type="text" placeholder="اكتب اسمك الثلاثي هنا..." class="w-full text-center font-display font-bold text-xl sm:text-2xl bg-transparent border-b-2 border-aura-gold/65 focus:border-aura-gold focus:outline-none pb-2" />
+        </div>
+
+        <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed max-w-xl mx-auto">
+          قد أتمّ/ت بنجاح اختبار <strong id="cert-mode" class="text-aura-gold">المحاكاة الوزارية الشاملة</strong> ضمن منهج الصف الخامس العلمي في جمهورية العراق بنسبة إنجاز <strong id="cert-pct" class="text-aura-emerald font-mono">0%</strong>.
+        </p>
+
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 dark:text-stone-400 border-t border-black/10 dark:border-white/10">
+          <div class="flex flex-wrap items-center gap-4">
+            <span>التاريخ: <strong id="cert-date" class="font-mono text-current"></strong></span>
+            <span>رقم مرجعي (غير موثّق): <strong id="cert-code" class="font-mono text-aura-gold">AURA-IQ-0000</strong></span>
+          </div>
+          <button onclick="printCert()" class="no-print px-5 py-2.5 rounded-xl bg-aura-sapphire hover:brightness-110 text-white font-display font-semibold text-xs">
+            طباعة / حفظ PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Full Review -->
+      <div class="space-y-3 no-print">
+        <h3 class="font-display font-bold text-lg px-1">مراجعة الإجابات والشرح العلمي</h3>
+        <div id="review-container" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ministry Brief / GitHub README Modal -->
+  <div id="brief-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="royal-card rounded-3xl max-w-2xl w-full p-6 sm:p-7 space-y-5 border-aura-sapphire/40 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-lg">ملف العرض للوزارة • GitHub README Preview</h3>
+          <p class="text-xs text-stone-400">معمارية أورا | Zero-Backend • Local-First • 48 سؤالاً</p>
+        </div>
+        <button onclick="closeBriefModal()" class="w-8 h-8 rounded-lg hover:bg-white/10 text-stone-400">✕</button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-stone-300 leading-relaxed">
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4 space-y-1.5">
+          <div class="font-display font-bold text-aura-gold">1. المعمارية والجاهزية (Zero-Backend & Offline-First)</div>
+          <p>ملف واحد مستقل (<code class="font-mono text-aura-sapphire">index.html</code>) يجمع التصميم، المحرك الصوتي Web Audio API، شبكة الجزيئات التفاعلية، وبنك الأسئلة المنهجي دون أي اعتماد على خوادم خارجية أو قواعد بيانات.</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4 space-y-1.5">
+          <div class="font-display font-bold text-aura-emerald">2. التغطية المنهجية (48 سؤالاً)</div>
+          <p>12 سؤالاً للفيزياء، 12 للكيمياء، 12 للأحياء، و12 للرياضيات مع تصنيف (أساسي / وزاري متقدم)، شروحات علمية فورية، وتحليل نقاط الضعف في نهاية كل جلسة.</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4 space-y-1.5">
+          <div class="font-display font-bold text-aura-sapphire">3. النشر الفوري على GitHub Pages / Vercel</div>
+          <p>ارفع الملف باسم <code class="font-mono">index.html</code> إلى مستودع GitHub وفعّل Pages من فرع <code class="font-mono">main</code>، أو اربطه بـ Vercel ليصبح متاحاً فوراً برابط HTTPS عالمي.</p>
+        </div>
+      </div>
+      <div class="flex justify-end">
+        <button onclick="closeBriefModal()" class="px-5 py-2.5 rounded-xl bg-aura-gold text-[#07080B] font-display font-bold text-xs">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div id="history-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="royal-card rounded-3xl max-w-lg w-full p-6 space-y-5 border-aura-gold/35">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg">سجل المحاولات والإنجازات</h3>
+        <button onclick="closeHistoryModal()" class="w-8 h-8 rounded-lg hover:bg-white/10 text-stone-400">✕</button>
+      </div>
+      <div id="history-list" class="space-y-2.5 max-h-72 overflow-y-auto"></div>
+      <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs">
+        <button onclick="resetHistory()" class="text-aura-crimson hover:underline">مسح السجل</button>
+        <button onclick="closeHistoryModal()" class="px-4 py-2 rounded-xl bg-aura-gold text-[#07080B] font-bold">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="relative z-10 w-full border-t border-black/10 dark:border-white/10 py-6 mt-auto no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500 dark:text-stone-400">
+      <span><strong class="font-display text-current">أورا | Aura</strong> — المنصة العلمية الملكية لمنهج الخامس العلمي في العراق</span>
+      <span class="font-mono">Zero-Backend • 48 Qs • WebAudio</span>
+    </div>
+  </footer>
+
+  <script>
+    const SUBJECTS = [
+      { id: 'physics', name: 'الفيزياء', desc: 'المتجهات، الحركة، نيوتن، الشغل والطاقة، الدفع والزخم، الموائع.', accent: 'text-aura-sapphire' },
+      { id: 'chemistry', name: 'الكيمياء', desc: 'أعداد الكم، التهجين، المحاليل، الحوامض والقواعد، الغازات، الكيمياء العضوية.', accent: 'text-aura-gold' },
+      { id: 'biology', name: 'الأحياء', desc: 'التغذية والهضم، التنفس الخلوي، النقل، الإخراج، الجهاز العصبي والحواس.', accent: 'text-aura-emerald' },
+      { id: 'math', name: 'الرياضيات', desc: 'اللوغاريتمات، المتتابعات، الدائرة، الدوال الدائرية، الغايات، المشتقات.', accent: 'text-purple-400' }
+    ];
+
+    // 48 Curriculum-Aligned Questions (12 per subject)
+    const BANK = [
+      // === الفيزياء (12) ===
+      { s:'physics', d:'core', q:'ما حاصل الضرب النقطي لمتجهين متعامدين الزاوية بينهما 90°؟', o:['يساوي صفراً','يساوي حاصل ضرب مقداريهما','يساوي 1','يكون سالباً'], a:0, e:'A·B = |A||B|cos(90°) = 0.' },
+      { s:'physics', d:'core', q:'وفق قانون نيوتن الثاني، قوة تؤثر في كتلة 4 kg فتكسبها تعجيلاً 3 m/s²، فما مقدار القوة؟', o:['7 N','12 N','1.33 N','24 N'], a:1, e:'F = m·a = 4 × 3 = 12 N.' },
+      { s:'physics', d:'core', q:'ما الشغل المنجز عند سحب جسم بقوة 12 N لمسافة 5 m باتجاه القوة؟', o:['17 J','2.4 J','60 J','120 J'], a:2, e:'W = F·d·cos(0°) = 12 × 5 = 60 J.' },
+      { s:'physics', d:'core', q:'أي زوج يمثّل كميات متجهة فقط؟', o:['المسافة والانطلاق','القوة والإزاحة','الكتلة والزمن','القدرة والطاقة'], a:1, e:'القوة والإزاحة تحتاجان إلى مقدار واتجاه.' },
+      { s:'physics', d:'core', q:'ما تعجيل جسم يتحرك بسرعة ثابتة على خط مستقيم؟', o:['يتزايد','يساوي صفراً','9.8 m/s²','سالب'], a:1, e:'ثبات السرعة مقداراً واتجاهاً يعني a = 0.' },
+      { s:'physics', d:'core', q:'سقط جسم من السكون سقوطاً حراً وبلغ الأرض بعد 2 s (g = 10 m/s²)، ما الارتفاع؟', o:['10 m','20 m','40 m','5 m'], a:1, e:'h = ½gt² = 0.5 × 10 × 4 = 20 m.' },
+      { s:'physics', d:'advanced', q:'الضرب الاتجاهي (A × B) مقارنةً بالضرب القياسي (A · B):', o:['إبدالي مثله','غير إبدالي لأن A×B = -(B×A)','يساوي صفراً دائماً','كمية قياسية'], a:1, e:'الضرب الاتجاهي يعكس إشارته عند تبديل الترتيب.' },
+      { s:'physics', d:'advanced', q:'عند ثبوت الكتلة تتناسب الطاقة الحركية لجسم طردياً مع:', o:['السرعة','مربع السرعة','الجذر التربيعي للسرعة','مقلوب السرعة'], a:1, e:'KE = ½mv²، لذا تتناسب مع m ومع v².' },
+      { s:'physics', d:'advanced', q:'ما وحدة قياس الدفع (Impulse) في النظام الدولي SI؟', o:['N·s','J/s','kg/m','W·s'], a:0, e:'الدفع J = F·Δt ويُقاس بـ N·s (ويكافئ kg·m/s).' },
+      { s:'physics', d:'advanced', q:'في المقذوفات المهملة لمقاومة الهواء، المركبة الأفقية للسرعة:', o:['تتغير بتأثير الجاذبية','تبقى ثابتة المقدار','تتناقص خطياً','تساوي صفراً'], a:1, e:'لا توجد قوة أفقية تؤثر في المقذوف في الفراغ.' },
+      { s:'physics', d:'advanced', q:'مبدأ باسكال ينطبق على:', o:['الموائع المحصورة غير القابلة للانضغاط','الموائع الجارية في الأنابيب','الأجسام الصلبة المرنة','المائع المفتوح أثناء الجريان'], a:0, e:'ينتقل الضغط بالتساوي إلى جميع أجزاء المائع المحصور.' },
+      { s:'physics', d:'advanced', q:'إذا أصبحت سرعة جسم ثلاثة أمثال ما كانت عليه، فإن طاقته الحركية تصبح:', o:['3 أمثال','6 أمثال','9 أمثال','1/3'], a:2, e:'(3)² = 9 أمثال الطاقة الحركية الابتدائية.' },
+
+      // === الكيمياء (12) ===
+      { s:'chemistry', d:'core', q:'كم عدد الأوربيتالات في المستوى الثانوي d وسعته القصوى من الإلكترونات؟', o:['3 / 6','5 / 10','7 / 14','1 / 2'], a:1, e:'يضم d خمسة أوربيتالات بسعة قصوى 10 إلكترونات.' },
+      { s:'chemistry', d:'core', q:'ما التهجين والشكل الهندسي في جزيئة الميثان CH₄؟', o:['sp خطي','sp² مثلث مستوٍ','sp³ رباعي السطوح','sp³d هرمي'], a:2, e:'أربعة أزواج إلكترونية تتوزع بـ sp³ بزاوية 109.5°.' },
+      { s:'chemistry', d:'core', q:'ما قيمة pH لمحلول متعادل عند 25°C؟', o:['0','7','14','4'], a:1, e:'عند التعادل [H⁺] = [OH⁻] = 10⁻⁷ M لذا pH = 7.' },
+      { s:'chemistry', d:'core', q:'الرابطة الناتجة عن مشاركة زوج إلكتروني أو أكثر هي رابطة:', o:['أيونية','تساهمية','فلزية','هيدروجينية'], a:1, e:'المشاركة الإلكترونية تعرّف الرابطة التساهمية.' },
+      { s:'chemistry', d:'core', q:'القيمتان المسموحتان لعدد الكم المغزلي ms هما:', o:['0 و 1','+1/2 و -1/2','+1 و -1','+2 و -2'], a:1, e:'يحدّد اتجاه الغزل الإلكتروني (+1/2 أو -1/2).' },
+      { s:'chemistry', d:'core', q:'الكتلة المولية للماء H₂O (علماً أن H=1, O=16):', o:['17 g/mol','18 g/mol','20 g/mol','34 g/mol'], a:1, e:'(2×1) + 16 = 18 g/mol.' },
+      { s:'chemistry', d:'advanced', q:'تنص قاعدة هوند على أن الإلكترونات تشغل الأوربيتالات المتساوية الطاقة:', o:['مزدوجة أولاً','فرادى أولاً باتجاه غزل متماثل','من الأعلى طاقة','عشوائياً'], a:1, e:'الإشغال الفردي يقلل التنافر ويزيد الاستقرار.' },
+      { s:'chemistry', d:'advanced', q:'تُعرّف المولارية (M) بأنها:', o:['مولات المذاب / لتر محلول','غرامات المذاب / 100g','مولات المذيب / kg','حجم المذاب / 100mL'], a:0, e:'M = n / V(L).' },
+      { s:'chemistry', d:'advanced', q:'وفق نظرية برونستد-لوري، الحامض مادة:', o:['تمنح بروتوناً H⁺','تكتسب إلكتروناً','تمنح زوجاً إلكترونياً','تنتج OH⁻ فقط'], a:0, e:'الحامض مانح للبروتون والقاعدة مستقبلة له.' },
+      { s:'chemistry', d:'advanced', q:'العامل المؤكسد في التفاعل الكيميائي هو المادة التي:', o:['تفقد إلكترونات','تكتسب إلكترونات','لا يتغير عدد تأكسدها','تزيد كتلتها فقط'], a:1, e:'العامل المؤكسد يكتسب إلكترونات فيقل عدد تأكسده (يُختزل).' },
+      { s:'chemistry', d:'advanced', q:'مبدأ باولي للاستبعاد يمنع وجود إلكترونين في الذرة نفسها لهما:', o:['الكتلة نفسها','أعداد الكم الأربعة نفسها','الشحنة نفسها','المدار نفسه'], a:1, e:'لا يتفق إلكترونان في أعداد الكم الأربعة معاً.' },
+      { s:'chemistry', d:'advanced', q:'في قانون الغاز المثالي PV = nRT، إذا ثبتت n وT وتضاعف P فإن V:', o:['يتضاعف','يقل إلى النصف','يبقى ثابتاً','يزداد 4 مرات'], a:1, e:'علاقة عكسية بين الضغط والحجم عند ثبوت n وT (قانون بويل).' },
+
+      // === الأحياء (12) ===
+      { s:'biology', d:'core', q:'ما الحد النظري الأعلى لعدد جزيئات ATP الناتجة من الأكسدة الهوائية التامة لجزيء غلوكوز واحد؟', o:['2','18','38','4'], a:2, e:'المعتمد منهجياً 38 ATP كحد نظري أعلى، والتقديرات الحديثة نحو 30–32.' },
+      { s:'biology', d:'core', q:'أي الشرايين الآتية يحمل دماً غير مؤكسج في الإنسان البالغ؟', o:['الأبهر','الرئوي','التاجي','السباتي'], a:1, e:'ينقل الدم من البطين الأيمن إلى الرئتين.' },
+      { s:'biology', d:'core', q:'الوحدة الوظيفية لترشيح الدم وتكوين البول في الكلية هي:', o:['الحالب','النفرون','الحويصلة','العصبون'], a:1, e:'النفرون مسؤول عن الترشيح وإعادة الامتصاص.' },
+      { s:'biology', d:'core', q:'المادة التي يفرزها الكبد وتخزن في المرارة لاستحلاب الدهون هي:', o:['الأنسولين','العصارة الصفراء','الببسين','الغلوكاجون'], a:1, e:'أملاح الصفراء تجزّئ الدهون لتسهيل هضمها.' },
+      { s:'biology', d:'core', q:'الصبغة التنفسية الحاوية على النحاس في بعض اللافقاريات هي:', o:['الهيموغلوبين','الهيموسيانين','الكلوروفيل','الميوغلوبين'], a:1, e:'الهيموسيانين يرتبط بالأكسجين ويكون أزرق اللون.' },
+      { s:'biology', d:'core', q:'تحدث «دورة كربس» داخل الخلية حقيقية النواة في:', o:['النواة','حشوة المايتوكوندريا','الغشاء البلازمي','الرايبوسوم'], a:1, e:'تتم في حشوة (مادة) المايتوكوندريا.' },
+      { s:'biology', d:'advanced', q:'الحركة العضلية الموجية التي تدفع الطعام في المريء تُسمّى:', o:['الحركة التمعجية','الحركة التقطيعية','الحركة البندولية','الحركة الهدبية'], a:0, e:'انقباض واسترخاء متتابع للعضلات الملساء.' },
+      { s:'biology', d:'advanced', q:'يمتلك الجراد (من المفصليات) جهاز دوران:', o:['مغلقاً','مفتوحاً','مزدوجاً','لا يوجد'], a:1, e:'يصب الدم في تجاويف جسمية (هيموسيل).' },
+      { s:'biology', d:'advanced', q:'الناقل العصبي الرئيسي في المشابك العضلية الهيكلية هو:', o:['الأستيل كولين','الأدرينالين','الميلاتونين','الثايروكسين'], a:0, e:'يحفّز إزالة الاستقطاب في غشاء الليف العضلي.' },
+      { s:'biology', d:'advanced', q:'تتم إعادة امتصاص معظم الماء والأيونات المفيدة في الكلية في:', o:['النبيب الملتوي القريب','حوض الكلية','المثانة','الإحليل'], a:0, e:'يستعيد القسم الأكبر من المرشّح الكبيبي.' },
+      { s:'biology', d:'advanced', q:'الوظيفة الأساسية لخلايا شوان في الجهاز العصبي المحيطي هي:', o:['إنتاج الأجسام المضادة','تكوين غمد المايلين','ترشيح الدم','إفراز الصفراء'], a:1, e:'تسرّع انتقال السيال العصبي عبر التوصيل القافز.' },
+      { s:'biology', d:'advanced', q:'أين يبدأ هضم النشويات كيميائياً في جسم الإنسان؟', o:['المعدة','الفم (بالأميليز اللعابي)','الاثني عشري','القولون'], a:1, e:'إنزيم الأميليز اللعابي يبدأ بتفكيك النشا في الفم.' },
+
+      // === الرياضيات (12) ===
+      { s:'math', d:'core', q:'ما قيمة log₁₀(1000)؟', o:['2','3','10','100'], a:1, e:'لأن 10³ = 1000.' },
+      { s:'math', d:'core', q:'ما قيمة sin²(θ) + cos²(θ)؟', o:['0','1','2','tan(θ)'], a:1, e:'المتطابقة الفيثاغورية الأساسية تساوي 1.' },
+      { s:'math', d:'core', q:'الحد العام للمتتابعة الحسابية هو:', o:['Uₙ = a·rⁿ⁻¹','Uₙ = a + (n-1)d','Uₙ = a + n·d','Uₙ = n(a+d)'], a:1, e:'يُحسب بالاعتماد على الحد الأول a والأساس d.' },
+      { s:'math', d:'core', q:'ما ميل مستقيم يوازي محور السينات؟', o:['غير معرّف','0','1','-1'], a:1, e:'Δy = 0 لذا الميل يساوي صفراً.' },
+      { s:'math', d:'core', q:'ما قيمة tan(45°)؟', o:['0','1/2','1','√3'], a:2, e:'sin(45°) = cos(45°) لذا النسبة 1.' },
+      { s:'math', d:'core', q:'مشتقة الدالة الثابتة f(x) = c تساوي:', o:['c','1','0','x'], a:2, e:'معدل تغير الثابت يساوي صفراً.' },
+      { s:'math', d:'advanced', q:'مركز الدائرة (x - 2)² + (y + 3)² = 16 هو:', o:['(-2, 3)','(2, -3)','(2, 3)','(4, -3)'], a:1, e:'من الصورة القياسية (x-h)² + (y-k)² = r².' },
+      { s:'math', d:'advanced', q:'ما قيمة lim (x → 0) [sin(x) / x] (x بالراديان)؟', o:['0','1','∞','غير موجودة'], a:1, e:'مبرهنة أساسية في غايات الدوال الدائرية.' },
+      { s:'math', d:'advanced', q:'إذا كانت f(x) = x³، فإن f′(2) تساوي:', o:['6','8','12','4'], a:2, e:'f′(x) = 3x² ⇒ 3(4) = 12.' },
+      { s:'math', d:'advanced', q:'قياس الزاوية π/3 راديان بالدرجات يساوي:', o:['30°','45°','60°','90°'], a:2, e:'180° / 3 = 60°.' },
+      { s:'math', d:'advanced', q:'في المتتابعة الهندسية، النسبة الثابتة بين كل حد والذي يسبقه تُسمّى:', o:['الأساس r','الفرق d','الحد الأوسط','الغاية'], a:0, e:'r = Uₙ₊₁ / Uₙ.' },
+      { s:'math', d:'advanced', q:'قيمة log₂(32) تساوي:', o:['4','5','6','8'], a:1, e:'لأن 2⁵ = 32.' }
+    ];
+
+    const TOPICS = {physics:'الضرب النقطي|قانون نيوتن الثاني|الشغل|الكميات المتجهة|التعجيل|السقوط الحر|الضرب الاتجاهي|الطاقة الحركية|الدفع|المقذوفات|مبدأ باسكال|الطاقة الحركية'.split('|'),chemistry:'الأوربيتالات|التهجين|الأس الهيدروجيني|الأواصر|أعداد الكم|الكتلة المولية|قاعدة هوند|المولارية|الحوامض والقواعد|الأكسدة والاختزال|مبدأ باولي|قوانين الغازات'.split('|'),biology:'التنفس الخلوي|الدوران|الإخراج|الهضم|الأصباغ التنفسية|دورة كربس|الهضم|الدوران|الجهاز العصبي|الإخراج|الجهاز العصبي|الهضم'.split('|'),math:'اللوغاريتمات|المتطابقات المثلثية|المتتابعات الحسابية|ميل المستقيم|الدوال الدائرية|المشتقات|الدائرة|الغايات|المشتقات|القياس الدائري|المتتابعات الهندسية|اللوغاريتمات'.split('|')};
+    BANK.forEach(q => q.t = TOPICS[q.s].shift());
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Isolate formulas so RTL cannot reorder them
+    const ltr = t => t.replace(/[A-Za-z0-9(\[\-+√|\u0370-\u03FF][A-Za-z0-9 ()\[\]\-+=×·.,\/|\u00B0-\u00BE\u0370-\u03FF\u2032\u2070-\u209F√∞→⇒]*[A-Za-z0-9)\]|\u00B0-\u00B9\u0370-\u03FF\u2032\u2070-\u209F√]|[A-Za-z0-9]/g, m => {
+      let a = '', z = '', d = m.split('(').length - m.split(')').length;
+      if (d > 0 && m[0] === '(') { a = '('; m = m.slice(1); }
+      if (d < 0 && m.endsWith(')')) { z = ')'; m = m.slice(0, -1); }
+      return `${a}<bdi dir="ltr">${m}</bdi>${z}`;
+    });
+    const modalOpen = () => document.querySelector('[role=dialog]:not(.hidden)');
+
+    const LETTERS = ['أ', 'ب', 'ج', 'د'];
+    const TIMER_SEC = 25;
+    const RING_C = 2 * Math.PI * 18;
+    const SCORE_C = 2 * Math.PI * 50;
+    const KEY_SAVE = 'aura_royal_iraq_v1';
+    const RANKS = [
+      { min: 0, name: 'باحث مبتدئ' },
+      { min: 250, name: 'طالب مجتهد' },
+      { min: 600, name: 'متفوّق علمي' },
+      { min: 1100, name: 'نخبة الخامس' },
+      { min: 1800, name: 'عالم أورا الملكي' }
+    ];
+
+    let cfg = { count: 10, diff: 'all', timer: true, mode: 'mixed', sfx: true, ambient: false };
+    let sess = { qs: [], idx: 0, answered: false, score: 0, streak: 0, maxStreak: 0, xp: 0, log: [], tLeft: TIMER_SEC, tid: null, start: 0, dur: 0 };
+
+    // ==================== SYNTHESIZER & AMBIENT PAD ====================
+    let actx = null, bus = null, ambNodes = null;
+    function ensureAudio() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!actx && AC) {
+        actx = new AC();
+        bus = actx.createGain();
+        const limiter = actx.createDynamicsCompressor();
+        bus.connect(limiter); limiter.connect(actx.destination);
+        bus.gain.value = cfg.sfx ? 1 : 0;
+      }
+      if (actx && actx.state === 'suspended') actx.resume().catch(() => {});
+      return actx;
+    }
+
+    function sfx(type, streak = 0) {
+      if (!cfg.sfx) return;
+      try {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        if (type === 'click') {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(300, t + 0.045);
+          g.gain.setValueAtTime(0.035, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+          o.connect(g); g.connect(bus); o.onended = () => g.disconnect(); o.start(t); o.stop(t + 0.055);
+        } else if (type === 'right') {
+          const shift = Math.min(streak * 24, 160);
+          [523.25 + shift, 659.25 + shift, 783.99 + shift].forEach((f, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(f, t + i * 0.06);
+            g.gain.setValueAtTime(0.06, t + i * 0.06); g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.06 + 0.34);
+            o.connect(g); g.connect(bus); o.onended = () => g.disconnect(); o.start(t + i * 0.06); o.stop(t + i * 0.06 + 0.36);
+          });
+        } else if (type === 'wrong') {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sawtooth'; o.frequency.setValueAtTime(190, t); o.frequency.linearRampToValueAtTime(125, t + 0.24);
+          const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(500, t);
+          g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+          o.connect(lp); lp.connect(g); g.connect(bus); o.onended = () => g.disconnect(); o.start(t); o.stop(t + 0.28);
+        } else if (type === 'warn') {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(840, t);
+          const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(1100, t);
+          g.gain.setValueAtTime(0.025, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+          o.connect(lp); lp.connect(g); g.connect(bus); o.onended = () => g.disconnect(); o.start(t); o.stop(t + 0.1);
+        } else if (type === 'fanfare') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(f, t + i * 0.11);
+            g.gain.setValueAtTime(0.075, t + i * 0.11); g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.11 + 0.7);
+            o.connect(g); g.connect(bus); o.onended = () => g.disconnect(); o.start(t + i * 0.11); o.stop(t + i * 0.11 + 0.72);
+          });
+        }
+      } catch {}
+    }
+
+    function toggleAmbient() {
+      const ctx = ensureAudio(); if (!ctx) return;
+      cfg.ambient = !cfg.ambient;
+      const t = ctx.currentTime;
+      if (cfg.ambient) {
+        const gain = ctx.createGain(), lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.value = 420;
+        gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.03, t + 0.8);
+        const oscs = [110, 164.81, 220].map(f => { const o = ctx.createOscillator(); o.frequency.value = f; o.connect(lp); o.start(); return o; });
+        lp.connect(gain); gain.connect(bus);
+        ambNodes = { gain, lp, oscs };
+      } else if (ambNodes) {
+        const { gain, lp, oscs } = ambNodes; ambNodes = null;
+        gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(0, t + 0.3);
+        oscs[0].onended = () => { lp.disconnect(); gain.disconnect(); };
+        oscs.forEach(o => o.stop(t + 0.32));
+      }
+      document.getElementById('ambient-dot').className = `w-2 h-2 rounded-full ${cfg.ambient ? 'bg-aura-emerald' : 'bg-stone-500'}`;
+      document.getElementById('btn-ambient').setAttribute('aria-pressed', cfg.ambient);
+      toast(cfg.ambient ? (cfg.sfx ? 'تم تشغيل الصوت المحيطي' : 'الصوت مكتوم بالكامل') : 'تم إيقاف الصوت المحيطي');
+    }
+
+    function toggleSound() {
+      cfg.sfx = !cfg.sfx;
+      if (bus) bus.gain.setTargetAtTime(cfg.sfx ? 1 : 0, actx.currentTime, 0.02);
+      document.getElementById('icon-sfx-on').classList.toggle('hidden', !cfg.sfx);
+      document.getElementById('icon-sfx-off').classList.toggle('hidden', cfg.sfx);
+      if (cfg.sfx) sfx('click');
+    }
+
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('aura_theme', dark ? 'dark' : 'light'); } catch {}
+      sfx('click');
+    }
+
+    // ==================== NEURAL CONSTELLATION & 3D TILT ====================
+    function initNeural() {
+      if (reduced) return;
+      const c = document.getElementById('neural-canvas');
+      const ctx = c.getContext('2d');
+      let w = c.width = innerWidth, h = c.height = innerHeight;
+      const mouse = { x: -999, y: -999 };
+      addEventListener('resize', () => { w = c.width = innerWidth; h = c.height = innerHeight; });
+      addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+      const n = Math.min(54, Math.floor((w * h) / 26000));
+      const pts = Array.from({ length: n }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+        r: 1.2 + Math.random() * 1.5
+      }));
+
+      (function loop() {
+        ctx.clearRect(0, 0, w, h);
+        const dark = document.documentElement.classList.contains('dark');
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          const dx = p.x - mouse.x, dy = p.y - mouse.y, dist = Math.hypot(dx, dy);
+          if (dist < 130 && dist > 0) { p.x += (dx / dist) * 1.4; p.y += (dy / dist) * 1.4; }
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = dark ? 'rgba(229,169,60,0.48)' : 'rgba(20,20,19,0.2)';
+          ctx.fill();
+
+          for (let j = i + 1; j < pts.length; j++) {
+            const q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+            if (d < 135) {
+              ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = dark ? 'rgba(79,140,255,0.13)' : 'rgba(20,20,19,0.06)';
+              ctx.lineWidth = 0.8; ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(loop);
+      })();
+    }
+
+    function bindCards() {
+      document.querySelectorAll('.royal-card').forEach(card => {
+        card.onmousemove = e => {
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left, y = e.clientY - r.top;
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+          if (card.classList.contains('tilt-card') && !reduced && matchMedia('(pointer: fine)').matches) {
+            const rx = ((y / r.height) - 0.5) * -2.5;
+            const ry = ((x / r.width) - 0.5) * 2.5;
+            card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+          }
+        };
+        card.onmouseleave = () => {
+          if (card.classList.contains('tilt-card')) card.style.transform = '';
+        };
+      });
+    }
+
+    // ==================== STORAGE & RANK ====================
+    function loadSave() {
+      const num = v => Number.isFinite(+v) && +v >= 0 ? +v : 0;
+      let raw = null, d = {};
+      try {
+        raw = localStorage.getItem(KEY_SAVE);
+        d = JSON.parse(raw || '{}') || {};
+      } catch { try { if (raw) localStorage.setItem(KEY_SAVE + '_bak', raw); } catch {} }
+      return {
+        best: d.best == null ? null : Math.min(100, num(d.best)),
+        xp: num(d.xp), rounds: num(d.rounds), streak: num(d.streak),
+        history: (Array.isArray(d.history) ? d.history : []).filter(Boolean).slice(0, 15).map(h => ({
+          label: String(h.label || '').replace(/[<>&"]/g, ''), score: num(h.score), total: num(h.total), pct: num(h.pct),
+          timeStr: String(h.timeStr || '').replace(/[^0-9:]/g, '') }))
+      };
+    }
+
+    function getRank(xp) {
+      let cur = RANKS[0], next = RANKS[1];
+      for (let i = 0; i < RANKS.length; i++) {
+        if (xp >= RANKS[i].min) { cur = RANKS[i]; next = RANKS[i + 1] || null; }
+      }
+      const pct = next ? Math.min(100, Math.round(((xp - cur.min) / (next.min - cur.min)) * 100)) : 100;
+      return { name: cur.name, pct };
+    }
+
+    function renderHUD() {
+      const s = loadSave();
+      const r = getRank(s.xp || 0);
+      document.getElementById('hud-rank').textContent = r.name;
+      document.getElementById('hud-xp').textContent = s.xp || 0;
+      document.getElementById('hud-xp-bar').style.width = `${r.pct}%`;
+      document.getElementById('card-rank-badge').textContent = r.name;
+      document.getElementById('stat-best').textContent = s.best !== null ? `${s.best}%` : '—';
+      document.getElementById('stat-xp').textContent = s.xp || 0;
+      document.getElementById('stat-streak').textContent = s.streak || 0;
+      document.getElementById('stat-rounds').textContent = s.rounds || 0;
+      document.getElementById('stat-last').textContent = s.history?.[0] ? `${s.history[0].label} • ${s.history[0].pct}%` : 'لم تبدأ بعد';
+    }
+
+    // ==================== HOME & CONFIG ====================
+    function renderSubjects() {
+      document.getElementById('subjects-grid').innerHTML = SUBJECTS.map(sub => `
+        <button onclick="startSubject('${sub.id}')" class="royal-card royal-card-hover tilt-card text-right rounded-3xl p-6 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-lg ${sub.accent}">${sub.name}</h3>
+            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-white/10">12 سؤال</span>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 leading-relaxed">${sub.desc}</p>
+        </button>
+      `).join('');
+      bindCards();
+    }
+
+    function setCount(n) {
+      sfx('click'); cfg.count = n;
+      document.querySelectorAll('.count-pill').forEach(b => {
+        b.className = Number(b.dataset.count) === n
+          ? 'count-pill px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-aura-gold text-[#07080B]'
+          : 'count-pill px-2.5 py-1 rounded-lg font-mono text-xs font-semibold text-stone-400';
+      });
+    }
+
+    function setDiff(d) {
+      sfx('click'); cfg.diff = d;
+      document.querySelectorAll('.diff-pill').forEach(b => {
+        b.className = b.dataset.diff === d
+          ? 'diff-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-aura-sapphire text-white'
+          : 'diff-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-stone-400';
+      });
+    }
+
+    function toggleTimerCfg() {
+      sfx('click'); cfg.timer = !cfg.timer;
+      const btn = document.getElementById('cfg-timer-btn');
+      document.getElementById('cfg-timer-label').textContent = cfg.timer ? 'المؤقّت: 25 ث' : 'بدون مؤقّت';
+      btn.className = cfg.timer
+        ? 'h-[34px] px-3.5 rounded-xl border border-aura-gold/45 bg-aura-goldSoft text-aura-gold text-xs font-semibold flex items-center gap-1.5'
+        : 'h-[34px] px-3.5 rounded-xl border border-white/10 bg-white/[0.04] text-stone-400 text-xs font-semibold flex items-center gap-1.5';
+    }
+
+    // ==================== QUIZ ENGINE ====================
+    const shuffle = a => { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+    function switchView(id) {
+      ['view-home', 'view-quiz', 'view-results'].forEach(v => document.getElementById(v).classList.add('hidden'));
+      const el = document.getElementById(id); el.classList.remove('hidden', 'kinetic-enter'); void el.offsetWidth; el.classList.add('kinetic-enter');
+      scrollTo({ top: 0, behavior: 'smooth' }); bindCards();
+    }
+    function goHome() { clearInterval(sess.tid); sfx('click'); renderHUD(); switchView('view-home'); }
+
+    function pool(subId = null) {
+      const lists = SUBJECTS.filter(s => !subId || s.id === subId)
+        .map(s => shuffle(BANK.filter(q => q.s === s.id && (cfg.diff === 'all' || q.d === cfg.diff))));
+      const out = [];
+      // round-robin keeps every subject represented in the simulation
+      while (out.length < cfg.count && lists.some(l => l.length))
+        shuffle(lists).forEach(l => { if (l.length && out.length < cfg.count) out.push(l.pop()); });
+      if (out.length < cfg.count) toast(`المتاح لهذا الاختيار ${out.length} سؤالاً`);
+      return shuffle(out);
+    }
+
+    function startSimulation() { sfx('click'); cfg.mode = 'mixed'; launch(pool(null)); }
+    function startSubject(id) { sfx('click'); cfg.mode = id; launch(pool(id)); }
+    function retryMistakes() { const wrong = sess.log.filter(x => !x.ok).map(x => x.q); if (!wrong.length) return; cfg.mode = 'review'; launch(shuffle(wrong)); }
+    function retrySession() { if (cfg.mode === 'review') return launch(shuffle(sess.qs)); cfg.mode === 'mixed' ? startSimulation() : startSubject(cfg.mode); }
+
+    function launch(qs) {
+      qs = qs.map(q => { const order = shuffle([0, 1, 2, 3]); return { ...q, o: order.map(i => q.o[i]), a: order.indexOf(q.a) }; });
+      sess = { qs, idx: 0, answered: false, score: 0, streak: 0, maxStreak: 0, xp: 0, log: [], tLeft: TIMER_SEC, tid: null, start: Date.now(), dur: 0 };
+      switchView('view-quiz'); renderQ();
+    }
+
+    function renderQ() {
+      clearInterval(sess.tid); sess.answered = false;
+      const q = sess.qs[sess.idx], sub = SUBJECTS.find(s => s.id === q.s);
+      document.getElementById('q-subject-tag').textContent = sub.name;
+      document.getElementById('q-diff-tag').textContent = q.d === 'advanced' ? 'وزاري متقدم' : 'أساسي';
+      document.getElementById('q-idx').textContent = sess.idx + 1;
+      document.getElementById('q-total').textContent = sess.qs.length;
+      document.getElementById('q-progress').style.width = `${((sess.idx + 1) / sess.qs.length) * 100}%`;
+
+      const pill = document.getElementById('streak-pill');
+      if (sess.streak >= 2) {
+        pill.classList.remove('hidden'); pill.classList.add('flex');
+        pill.classList.toggle('streak-glow', sess.streak >= 3);
+        document.getElementById('mult-text').textContent = `${(1 + Math.min(sess.streak * 0.25, 1.5)).toFixed(2)}x`;
+        document.getElementById('streak-count').textContent = sess.streak;
+      } else { pill.classList.add('hidden'); pill.classList.remove('flex', 'streak-glow'); }
+
+      document.getElementById('q-text').innerHTML = ltr(q.q);
+      document.getElementById('q-options').innerHTML = q.o.map((opt, i) => `
+        <button onclick="pick(${i})" class="opt-btn w-full text-right rounded-2xl border border-white/10 bg-white/[0.03] hover:border-aura-gold/60 hover:bg-aura-goldSoft p-4 flex items-center gap-3.5 transition-all">
+          <span class="opt-l w-8 h-8 rounded-xl border border-white/15 bg-[#0D1017] font-display font-bold text-xs flex items-center justify-center">${LETTERS[i]}</span>
+          <span class="flex-1 text-sm sm:text-base font-medium">${ltr(opt)}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('q-explain').classList.add('hidden');
+      document.getElementById('btn-next').disabled = true;
+      document.getElementById('btn-next-label').textContent = sess.idx === sess.qs.length - 1 ? 'عرض التقرير والشهادة' : 'السؤال التالي';
+
+      const wrap = document.getElementById('timer-wrap');
+      if (cfg.timer) {
+        wrap.classList.remove('hidden'); sess.tLeft = TIMER_SEC; paintTimer();
+        let end = Date.now() + TIMER_SEC * 1000, last = Date.now();
+        sess.tid = setInterval(() => {
+          const now = Date.now();
+          if (modalOpen()) end += now - last; // pause behind dialogs
+          last = now;
+          const left = Math.max(0, Math.ceil((end - now) / 1000));
+          if (left === sess.tLeft) return;
+          sess.tLeft = left; paintTimer();
+          if (left > 0 && left <= 5) sfx('warn');
+          if (!left) pick(-1, true);
+        }, 200);
+      } else wrap.classList.add('hidden');
+    }
+
+    function paintTimer() {
+      const t = Math.max(0, sess.tLeft);
+      document.getElementById('timer-num').textContent = t;
+      const arc = document.getElementById('timer-arc');
+      arc.style.strokeDashoffset = RING_C * (1 - t / TIMER_SEC);
+      arc.style.stroke = t <= 5 ? '#EF4444' : t <= 10 ? '#E5A93C' : '#10B981';
+    }
+
+    function pick(i, timeout = false) {
+      if (sess.answered) return;
+      clearInterval(sess.tid); sess.answered = true;
+      const q = sess.qs[sess.idx], ok = i === q.a;
+      let gained = 0;
+      if (ok) {
+        sess.score++; sess.streak++; sess.maxStreak = Math.max(sess.maxStreak, sess.streak);
+        const mult = 1 + Math.min(sess.streak * 0.25, 1.5);
+        gained = Math.round((q.d === 'advanced' ? 40 : 25) * mult);
+        sess.xp += gained;
+        sfx('right', sess.streak);
+      } else { sess.streak = 0; sfx('wrong'); }
+      sess.log.push({ q, i, ok, timeout });
+
+      document.querySelectorAll('.opt-btn').forEach((btn, idx) => {
+        btn.disabled = true;
+        const l = btn.querySelector('.opt-l');
+        if (idx === q.a) {
+          btn.className = 'opt-btn anim-right w-full text-right rounded-2xl border-2 border-aura-emerald bg-emerald-500/15 p-4 flex items-center gap-3.5';
+          l.className = 'opt-l w-8 h-8 rounded-xl bg-aura-emerald text-[#07080B] font-display font-bold text-xs flex items-center justify-center';
+        } else if (idx === i && !ok) {
+          btn.className = 'opt-btn anim-wrong w-full text-right rounded-2xl border-2 border-aura-crimson bg-red-500/15 p-4 flex items-center gap-3.5';
+          l.className = 'opt-l w-8 h-8 rounded-xl bg-aura-crimson text-white font-display font-bold text-xs flex items-center justify-center';
+        } else btn.classList.add('opacity-40');
+      });
+
+      const box = document.getElementById('q-explain');
+      const title = document.getElementById('q-explain-title');
+      document.getElementById('q-explain-body').innerHTML = ltr(q.e);
+      box.className = `kinetic-enter rounded-2xl p-4 sm:p-5 border text-sm leading-relaxed space-y-1.5 ${ok ? 'border-aura-emerald/35 bg-emerald-500/10' : 'border-aura-crimson/35 bg-red-500/10'}`;
+      title.className = `font-display font-bold text-sm flex items-center justify-between ${ok ? 'text-aura-emerald' : 'text-aura-crimson'}`;
+      title.innerHTML = `<span>${ok ? 'إجابة صحيحة' : (timeout ? 'انتهى الوقت' : 'إجابة غير دقيقة')}</span><span class="font-mono text-xs">${ok ? `+${gained} XP` : '0 XP'}</span>`;
+      document.getElementById('btn-next').disabled = false;
+    }
+
+    function nextQuestion() {
+      if (!sess.answered) return;
+      sfx('click');
+      if (sess.idx + 1 < sess.qs.length) { sess.idx++; renderQ(); }
+      else finish();
+    }
+
+    function finish() {
+      sess.dur = Math.max(1, Math.round((Date.now() - sess.start) / 1000));
+      const total = sess.qs.length, pct = Math.round((sess.score / total) * 100);
+      const timeStr = `${Math.floor(sess.dur / 60)}:${String(sess.dur % 60).padStart(2, '0')}`;
+      const label = cfg.mode === 'review' ? 'مراجعة الأخطاء' : cfg.mode === 'mixed' ? 'المحاكاة الوزارية الشاملة' : SUBJECTS.find(s => s.id === cfg.mode).name;
+
+      const save = loadSave();
+      save.rounds++; save.xp += sess.xp;
+      if (cfg.mode !== 'review' && (save.best === null || pct > save.best)) save.best = pct;
+      save.streak = Math.max(save.streak || 0, sess.maxStreak);
+      save.history = [{ label, score: sess.score, total, pct, timeStr }, ...(save.history || [])].slice(0, 15);
+      try { localStorage.setItem(KEY_SAVE, JSON.stringify(save)); } catch { toast('تعذّر حفظ النتيجة على هذا الجهاز'); }
+      renderHUD();
+
+      document.getElementById('res-pct').textContent = `${pct}%`;
+      document.getElementById('res-frac').textContent = `${sess.score} / ${total}`;
+      document.getElementById('res-xp').textContent = `+${sess.xp}`;
+      document.getElementById('res-time').textContent = timeStr;
+      document.getElementById('res-streak').textContent = sess.maxStreak;
+      document.getElementById('res-acc').textContent = `${pct}%`;
+
+      const badge = document.getElementById('res-badge');
+      const arc = document.getElementById('res-arc');
+      if (pct >= 80) {
+        badge.className = 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold border border-aura-emerald/45 bg-emerald-500/15 text-aura-emerald';
+        badge.textContent = 'امتياز ملكي';
+        document.getElementById('res-headline').textContent = 'أداء استثنائي يليق بالمنصة';
+        arc.style.stroke = '#10B981';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold border border-aura-gold/45 bg-aura-goldSoft text-aura-gold';
+        badge.textContent = 'تقدّم مستمر';
+        document.getElementById('res-headline').textContent = 'راجع نقاط الضعف أدناه';
+        arc.style.stroke = '#E5A93C';
+      }
+      document.getElementById('res-summary').textContent = `أتممت «${label}» في ${timeStr}.`;
+
+      // Weak-topic breakdown
+      document.getElementById('breakdown-bars').innerHTML = SUBJECTS.map(sub => {
+        const items = sess.log.filter(x => x.q.s === sub.id);
+        if (!items.length) return '';
+        const p = Math.round((items.filter(x => x.ok).length / items.length) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs"><span>${sub.name}</span><span class="font-mono ${p < 60 ? 'text-aura-crimson' : 'text-aura-emerald'}">${p}%</span></div>
+            <div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full ${p < 60 ? 'bg-aura-crimson' : 'bg-aura-emerald'}" style="width:${p}%"></div></div>
+          </div>
+        `;
+      }).join('');
+      const weak = {};
+      sess.log.filter(x => !x.ok).forEach(x => { const k = `${SUBJECTS.find(s => s.id === x.q.s).name}: ${x.q.t}`; weak[k] = (weak[k] || 0) + 1; });
+      document.getElementById('breakdown-bars').insertAdjacentHTML('beforeend', Object.keys(weak).length
+        ? `<div class="text-sm pt-3 space-y-2"><p class="font-bold">راجع هذه المواضيع، الأكثر خطأً أولاً:</p><ul class="list-disc pr-5">${Object.entries(weak).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<li>${k} (أخطاء: ${n})</li>`).join('')}</ul><button onclick="retryMistakes()" class="px-4 py-2 rounded-xl bg-aura-gold text-[#07080B] font-bold text-xs">أعد حل أخطائي فقط</button></div>`
+        : '<p class="text-sm pt-3">لا أخطاء في هذه الجولة.</p>');
+      document.getElementById('royal-certificate').classList.toggle('hidden', pct < 50 || cfg.mode === 'review');
+
+      document.getElementById('cert-mode').textContent = label;
+      document.getElementById('cert-pct').textContent = `${pct}%`;
+      document.getElementById('cert-date').textContent = new Date().toLocaleDateString('ar-IQ');
+      document.getElementById('cert-code').textContent = `AURA-IQ-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      document.getElementById('review-container').innerHTML = sess.log.map((x, idx) => `
+        <div class="royal-card rounded-2xl p-4 sm:p-5 space-y-2">
+          <div class="flex justify-between gap-3">
+            <p class="font-display font-semibold text-sm sm:text-base">${idx + 1}. ${ltr(x.q.q)}</p>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${x.ok ? 'bg-emerald-500/15 text-aura-emerald' : 'bg-red-500/15 text-aura-crimson'}">${x.ok ? 'صحيحة' : 'خاطئة'}</span>
+          </div>
+          <div class="text-xs text-stone-400">إجابتك: <strong class="text-current">${x.timeout ? 'انتهى الوقت' : ltr(x.q.o[x.i])}</strong> • الصحيحة: <strong class="text-aura-emerald">${ltr(x.q.o[x.q.a])}</strong></div>
+          <p class="text-xs text-stone-400 pt-2 border-t border-white/10">${ltr(x.q.e)}</p>
+        </div>
+      `).join('');
+
+      arc.style.strokeDashoffset = SCORE_C;
+      switchView('view-results');
+      setTimeout(() => { arc.style.strokeDashoffset = SCORE_C * (1 - pct / 100); }, 120);
+      if (pct >= 80) { sfx('fanfare'); setTimeout(confetti, 220); }
+    }
+
+    function copySummary() {
+      const pct = Math.round((sess.score / sess.qs.length) * 100);
+      const txt = `أورا | Aura (الخامس العلمي - العراق): ${pct}% (${sess.score}/${sess.qs.length}) • +${sess.xp} XP • سلسلة ${sess.maxStreak}`;
+      const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('تم نسخ التقرير'); } catch {}
+      document.body.removeChild(ta);
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast'); document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      setTimeout(() => el.classList.add('opacity-0', 'translate-y-3'), 2300);
+    }
+
+    function openBriefModal() { sfx('click'); document.getElementById('brief-modal').classList.remove('hidden'); }
+    function closeBriefModal() { document.getElementById('brief-modal').classList.add('hidden'); }
+    function openHistoryModal() {
+      sfx('click');
+      const s = loadSave();
+      document.getElementById('history-list').innerHTML = s.history?.length
+        ? s.history.map(h => `<div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3 flex justify-between text-xs"><div><div class="font-bold">${h.label}</div><div class="text-stone-400">${h.score}/${h.total} • ${h.timeStr}</div></div><span class="font-mono font-bold text-aura-gold">${h.pct}%</span></div>`).join('')
+        : '<div class="text-center py-6 text-xs text-stone-400">لا توجد محاولات بعد</div>';
+      document.getElementById('history-modal').classList.remove('hidden');
+    }
+    function closeHistoryModal() { document.getElementById('history-modal').classList.add('hidden'); }
+    function resetHistory() { localStorage.removeItem(KEY_SAVE); renderHUD(); openHistoryModal(); toast('تم مسح السجل'); }
+
+    function printCert() {
+      const n = document.getElementById('cert-name');
+      if (!n.value.trim()) { n.focus(); return toast('اكتب اسمك قبل الطباعة'); }
+      window.print();
+    }
+
+    function confetti() {
+      if (reduced) return;
+      const c = document.getElementById('confetti-canvas'), ctx = c.getContext('2d');
+      c.width = innerWidth; c.height = innerHeight;
+      const colors = ['#E5A93C', '#4F8CFF', '#10B981', '#F6F2EA'];
+      const ps = Array.from({ length: 130 }, () => ({
+        x: Math.random() * c.width, y: -20 - Math.random() * 240,
+        w: 5 + Math.random() * 6, h: 3 + Math.random() * 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: -2 + Math.random() * 4, vy: 2.5 + Math.random() * 4, rot: Math.random() * 360, vr: -6 + Math.random() * 12
+      }));
+      let f = 0;
+      (function tick() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        ps.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.color; ctx.globalAlpha = Math.max(0, 1 - f / 175);
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+        });
+        if (++f < 175) requestAnimationFrame(tick); else ctx.clearRect(0, 0, c.width, c.height);
+      })();
+    }
+
+    addEventListener('keydown', e => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (modalOpen()) { if (e.key === 'Escape') { closeBriefModal(); closeHistoryModal(); } return; }
+      if (document.getElementById('view-quiz').classList.contains('hidden')) return;
+      const n = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : '١٢٣٤'.indexOf(e.key);
+      if (e.key === 'Escape') { if (confirm('هل تريد مغادرة الاختبار؟ ستفقد هذه المحاولة.')) goHome(); }
+      else if (!sess.answered && e.key.length === 1 && n >= 0) pick(n);
+      else if (sess.answered && e.key === 'Enter' && (!e.target.closest('button') || e.target.id === 'btn-next')) { e.preventDefault(); nextQuestion(); }
+    });
+
+    addEventListener('DOMContentLoaded', () => {
+      renderSubjects(); setCount(10); setDiff('all'); renderHUD(); initNeural(); bindCards();
+    });
+  </script>
+</body>
+</html>
